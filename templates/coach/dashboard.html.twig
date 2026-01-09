@@ -1,0 +1,72 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Tableau de bord Coach - TP Coaching{% endblock %}
+
+{% block body %}
+<div class="container my-5">
+    <h1 class="mb-4"><i class="bi bi-clipboard-data"></i> Tableau de bord Coach</h1>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card shadow-sm mb-4">
+                <div class="card-body text-center">
+                    <i class="bi bi-person-circle" style="font-size: 5rem; color: #4a9eff;"></i>
+                    <h3 class="mt-3" style="color: #ff6b00;">{{ coach.fullName }}</h3>
+                    <p style="color: #ffffff; font-size: 1.1rem;">{{ coach.specialties }}</p>
+                    <div class="mb-2">
+                        {% set avgRating = coach.averageRating %}
+                        {% for i in 1..5 %}
+                            <i class="bi bi-star{{ i <= avgRating ? '-fill' : '' }}" style="color: #ffb800;"></i>
+                        {% endfor %}
+                        <div><small style="color: #ffffff;">({{ avgRating }}/5)</small></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-8">
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <div class="card text-center shadow-sm">
+                        <div class="card-body">
+                            <i class="bi bi-calendar-check" style="font-size: 2rem; color: #4a9eff;"></i>
+                            <h3 style="color: #ff6b00;">{{ coach.sessions|length }}</h3>
+                            <p style="color: #ffffff; font-weight: 600;">Séances totales</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card text-center shadow-sm">
+                        <div class="card-body">
+                            <i class="bi bi-chat-quote" style="font-size: 2rem; color: #4eff4e;"></i>
+                            <h3 style="color: #ff6b00;">{{ coach.reviews|length }}</h3>
+                            <p style="color: #ffffff; font-weight: 600;">Avis reçus</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-header" style="background: linear-gradient(135deg, #2a2a2a, #1a1a1a);">
+                    <h4 class="mb-0" style="color: #ff6b00;">Prochaines séances</h4>
+                </div>
+                <div class="card-body">
+                    {% if coach.sessions|length > 0 %}
+                        <ul class="list-group">
+                            {% for session in coach.sessions|slice(0, 5) %}
+                                <li class="list-group-item" style="background: linear-gradient(145deg, #2a2a2a, #1a1a1a); border: 1px solid rgba(255, 107, 0, 0.2); margin-bottom: 10px;">
+                                    <strong style="color: #ff6b00; font-size: 1.1rem;">{{ session.programme.name }}</strong><br>
+                                    <small style="color: #ffffff; font-size: 0.95rem;">
+                                        📅 {{ session.scheduledAt|date('d/m/Y à H:i') }} - 👤 {{ session.user.fullName }}
+                                    </small>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <p style="color: #ffffff;">Aucune séance prévue.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

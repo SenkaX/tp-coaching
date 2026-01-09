@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Réserver une séance - TP Coaching{% endblock %}
+
+{% block body %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h2 class="mb-0">Réserver une séance</h2>
+                </div>
+                <div class="card-body">
+                    {{ form_start(form) }}
+                        <div class="mb-3">
+                            {{ form_row(form.programme) }}
+                        </div>
+                        <div class="mb-3">
+                            {{ form_row(form.coach) }}
+                        </div>
+                        <div class="mb-3">
+                            {{ form_row(form.scheduledAt) }}
+                        </div>
+                        <div class="mb-3">
+                            {{ form_row(form.duration) }}
+                        </div>
+                        <div class="mb-3">
+                            {{ form_row(form.status) }}
+                        </div>
+                        <div class="mb-3">
+                            {{ form_row(form.notes) }}
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <a href="{{ path('session_my_sessions') }}" class="btn btn-secondary">Annuler</a>
+                            <button type="submit" class="btn btn-primary">Réserver</button>
+                        </div>
+                    {{ form_end(form) }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

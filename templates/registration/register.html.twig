@@ -1,0 +1,94 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Créer un compte - TP Coaching{% endblock %}
+
+{% block body %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg" style="border: 2px solid rgba(255, 107, 0, 0.3);">
+                <div class="card-header text-center" style="background: linear-gradient(135deg, #2a2a2a, #1a1a1a); border-bottom: 3px solid #ff6b00;">
+                    <h2 style="color: #ff6b00; font-family: 'Bebas Neue', cursive; letter-spacing: 2px;">
+                        <i class="bi bi-person-plus-fill"></i> CRÉER UN COMPTE
+                    </h2>
+                </div>
+                <div class="card-body p-4">
+                    {{ form_start(registrationForm) }}
+                        
+                        <div class="mb-4">
+                            {{ form_label(registrationForm.email, null, {'label_attr': {'style': 'color: #ffffff; font-weight: 600;'}}) }}
+                            {{ form_widget(registrationForm.email, {'attr': {'style': 'background: #2a2a2a; color: #ffffff; border: 2px solid rgba(255, 107, 0, 0.3);'}}) }}
+                            {{ form_errors(registrationForm.email) }}
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                {{ form_label(registrationForm.firstName, null, {'label_attr': {'style': 'color: #ffffff; font-weight: 600;'}}) }}
+                                {{ form_widget(registrationForm.firstName, {'attr': {'style': 'background: #2a2a2a; color: #ffffff; border: 2px solid rgba(255, 107, 0, 0.3);'}}) }}
+                                {{ form_errors(registrationForm.firstName) }}
+                            </div>
+                            <div class="col-md-6">
+                                {{ form_label(registrationForm.lastName, null, {'label_attr': {'style': 'color: #ffffff; font-weight: 600;'}}) }}
+                                {{ form_widget(registrationForm.lastName, {'attr': {'style': 'background: #2a2a2a; color: #ffffff; border: 2px solid rgba(255, 107, 0, 0.3);'}}) }}
+                                {{ form_errors(registrationForm.lastName) }}
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            {{ form_label(registrationForm.plainPassword.first, null, {'label_attr': {'style': 'color: #ffffff; font-weight: 600;'}}) }}
+                            {{ form_widget(registrationForm.plainPassword.first, {'attr': {'style': 'background: #2a2a2a; color: #ffffff; border: 2px solid rgba(255, 107, 0, 0.3);'}}) }}
+                            {{ form_errors(registrationForm.plainPassword.first) }}
+                        </div>
+
+                        <div class="mb-4">
+                            {{ form_label(registrationForm.plainPassword.second, null, {'label_attr': {'style': 'color: #ffffff; font-weight: 600;'}}) }}
+                            {{ form_widget(registrationForm.plainPassword.second, {'attr': {'style': 'background: #2a2a2a; color: #ffffff; border: 2px solid rgba(255, 107, 0, 0.3);'}}) }}
+                            {{ form_errors(registrationForm.plainPassword.second) }}
+                        </div>
+
+                        <div class="d-grid gap-2 mb-3">
+                            <button type="submit" class="btn btn-primary btn-lg" style="background: linear-gradient(135deg, #ff6b00, #ff8c1a); border: none; font-weight: 700; text-transform: uppercase; letter-spacing: 2px;">
+                                <i class="bi bi-check-circle"></i> S'inscrire
+                            </button>
+                        </div>
+
+                    {{ form_end(registrationForm) }}
+
+                    <hr style="border-color: rgba(255, 107, 0, 0.3);">
+                    
+                    <div class="text-center">
+                        <p style="color: #ffffff;">
+                            Vous avez déjà un compte ? 
+                            <a href="{{ path('app_login') }}" style="color: #ff6b00; font-weight: 700; text-decoration: none;">
+                                Connectez-vous
+                            </a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <p style="color: #cccccc; font-size: 0.9rem;">
+                    <i class="bi bi-shield-check"></i> Vos données sont sécurisées et ne seront jamais partagées.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .form-control:focus {
+        background: #2a2a2a !important;
+        color: #ffffff !important;
+        border-color: #ff6b00 !important;
+        box-shadow: 0 0 15px rgba(255, 107, 0, 0.5) !important;
+    }
+    .form-control::placeholder {
+        color: #888888;
+    }
+    .invalid-feedback {
+        color: #ff6b6b;
+        font-weight: 600;
+    }
+</style>
+{% endblock %}

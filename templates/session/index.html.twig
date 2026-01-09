@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Sessions - TP Coaching{% endblock %}
+
+{% block body %}
+<div class="container my-5">
+    <h1>Toutes les séances</h1>
+    <div class="row">
+        {% for session in sessions %}
+            <div class="col-md-4 mb-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5>{{ session.programme.name }}</h5>
+                        <p>Coach: {{ session.coach.fullName }}</p>
+                        <p>{{ session.scheduledAt|date('d/m/Y H:i') }}</p>
+                        <span class="badge bg-info">{{ session.status }}</span>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

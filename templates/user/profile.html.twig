@@ -1,0 +1,49 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon Profil - TP Coaching{% endblock %}
+
+{% block body %}
+<div class="container my-5">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h2 class="mb-0"><i class="bi bi-person-circle"></i> Mon Profil</h2>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label class="fw-bold">Nom complet:</label>
+                        <p>{{ user.fullName }}</p>
+                    </div>
+                    <div class="mb-3">
+                        <label class="fw-bold">Email:</label>
+                        <p>{{ user.email }}</p>
+                    </div>
+                    <div class="mb-3">
+                        <label class="fw-bold">Membre depuis:</label>
+                        <p>{{ user.createdAt|date('d/m/Y') }}</p>
+                    </div>
+                    <div class="mb-3">
+                        <label class="fw-bold">Rôles:</label>
+                        <p>
+                            {% for role in user.roles %}
+                                <span class="badge bg-secondary">{{ role }}</span>
+                            {% endfor %}
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm mt-4">
+                <div class="card-header">
+                    <h4 class="mb-0">Mes Statistiques</h4>
+                </div>
+                <div class="card-body">
+                    <p><i class="bi bi-calendar-check"></i> Séances réservées: {{ user.sessions|length }}</p>
+                    <p><i class="bi bi-chat-quote"></i> Avis laissés: {{ user.reviews|length }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

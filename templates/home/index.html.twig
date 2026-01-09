@@ -1,0 +1,126 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil - TP Coaching{% endblock %}
+
+{% block body %}
+{# Hero Section #}
+<div class="hero-section">
+    <div class="container text-center">
+        <h1 class="display-4 fw-bold mb-4">Atteignez vos objectifs avec TP Coaching</h1>
+        <p class="lead mb-4">Des coachs professionnels, des programmes adaptés, un suivi personnalisé</p>
+        {% if not app.user %}
+            <a href="{{ path('app_login') }}" class="btn btn-light btn-lg me-2">
+                <i class="bi bi-box-arrow-in-right"></i> Se connecter
+            </a>
+        {% else %}
+            <a href="{{ path('programme_index') }}" class="btn btn-light btn-lg">
+                <i class="bi bi-star"></i> Découvrir nos programmes
+            </a>
+        {% endif %}
+    </div>
+</div>
+
+<div class="container my-5">
+    {# Section Programmes #}
+    <section class="mb-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2><i class="bi bi-collection"></i> Nos Programmes</h2>
+            <a href="{{ path('programme_index') }}" class="btn btn-outline-primary">Voir tous</a>
+        </div>
+        
+        <div class="row">
+            {% for programme in programmes %}
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ programme.name }}</h5>
+                            <p class="card-text text-muted">
+                                {{ programme.description|length > 100 ? programme.description|slice(0, 100) ~ '...' : programme.description }}
+                            </p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="badge bg-info">{{ programme.difficulty }}</span>
+                                <span class="text-primary fw-bold">{{ programme.price }} €</span>
+                            </div>
+                            <div class="mt-2">
+                                <small class="text-muted">
+                                    <i class="bi bi-calendar3"></i> {{ programme.durationWeeks }} semaines
+                                </small>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-transparent">
+                            <a href="{{ path('programme_show', {id: programme.id}) }}" class="btn btn-sm btn-primary w-100">
+                                En savoir plus
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    {# Section Coachs #}
+    <section class="mb-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2><i class="bi bi-people"></i> Nos Meilleurs Coachs</h2>
+            <a href="{{ path('coach_index') }}" class="btn btn-outline-primary">Voir tous</a>
+        </div>
+        
+        <div class="row">
+            {% for coach in coaches %}
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body text-center">
+                            <div class="mb-3">
+                                <i class="bi bi-person-circle text-primary" style="font-size: 4rem;"></i>
+                            </div>
+                            <h5 class="card-title">{{ coach.fullName }}</h5>
+                            <p class="text-muted">{{ coach.specialties }}</p>
+                            <div class="mb-2">
+                                {% set avgRating = coach.averageRating %}
+                                {% for i in 1..5 %}
+                                    <i class="bi bi-star{{ i <= avgRating ? '-fill' : '' }} text-warning"></i>
+                                {% endfor %}
+                                <small class="text-muted">({{ avgRating }}/5)</small>
+                            </div>
+                            <small class="text-muted">
+                                <i class="bi bi-briefcase"></i> {{ coach.experienceYears }} ans d'expérience
+                            </small>
+                        </div>
+                        <div class="card-footer bg-transparent">
+                            <a href="{{ path('coach_show', {id: coach.id}) }}" class="btn btn-sm btn-outline-primary w-100">
+                                Voir le profil
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    {# Section Avis récents #}
+    {% if reviews is not empty %}
+    <section class="mb-5">
+        <h2 class="mb-4"><i class="bi bi-chat-quote"></i> Avis récents</h2>
+        <div class="row">
+            {% for review in reviews|slice(0, 3) %}
+                <div class="col-md-4 mb-3">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <div class="mb-2">
+                                {% for i in 1..5 %}
+                                    <i class="bi bi-star{{ i <= review.rating ? '-fill' : '' }} text-warning"></i>
+                                {% endfor %}
+                            </div>
+                            <p class="card-text">"{{ review.comment }}"</p>
+                            <footer class="blockquote-footer mt-2">
+                                {{ review.user.fullName }} pour <strong>{{ review.coach.fullName }}</strong>
+                            </footer>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+</div>
+{% endblock %}
