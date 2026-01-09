@@ -111,9 +111,9 @@
                                     <i class="bi bi-star{{ i <= review.rating ? '-fill' : '' }} text-warning"></i>
                                 {% endfor %}
                             </div>
-                            <p class="card-text">"{{ review.comment }}"</p>
-                            <footer class="blockquote-footer mt-2">
-                                {{ review.user.fullName }} pour <strong>{{ review.coach.fullName }}</strong>
+                            <p class="card-text" style="color: #ffffff; font-size: 1rem;">"{{ review.comment }}"</p>
+                            <footer class="mt-2" style="color: #cccccc; font-size: 0.95rem;">
+                                <span style="color: #ffffff; font-weight: 600;">{{ review.user.fullName }}</span> pour <strong style="color: #ff6b00;">{{ review.coach.fullName }}</strong>
                             </footer>
                         </div>
                     </div>

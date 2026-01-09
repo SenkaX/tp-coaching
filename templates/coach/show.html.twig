@@ -24,17 +24,17 @@
         </div>
         <div class="col-md-8">
             <div class="card shadow-sm mb-4">
-                <div class="card-header bg-primary text-white">
-                    <h4 class="mb-0">Biographie</h4>
+                <div class="card-header" style="background: linear-gradient(135deg, #ff6b00, #ff8c1a);">
+                    <h4 class="mb-0" style="color: #ffffff; font-weight: 700;">Biographie</h4>
                 </div>
                 <div class="card-body">
-                    <p>{{ coach.bio }}</p>
+                    <p style="color: #ffffff; font-size: 1.05rem; line-height: 1.6;">{{ coach.bio }}</p>
                 </div>
             </div>
 
             <div class="card shadow-sm">
-                <div class="card-header bg-primary text-white">
-                    <h4 class="mb-0">Avis clients</h4>
+                <div class="card-header" style="background: linear-gradient(135deg, #ff6b00, #ff8c1a);">
+                    <h4 class="mb-0" style="color: #ffffff; font-weight: 700;">Avis clients</h4>
                 </div>
                 <div class="card-body">
                     {% for review in coach.reviews %}
@@ -44,8 +44,8 @@
                                     <i class="bi bi-star{{ i <= review.rating ? '-fill' : '' }} text-warning"></i>
                                 {% endfor %}
                             </div>
-                            <p>"{{ review.comment }}"</p>
-                            <footer class="blockquote-footer">{{ review.user.fullName }}</footer>
+                            <p style="color: #ffffff; font-size: 1rem;">"{{ review.comment }}"</p>
+                            <footer style="color: #ffffff; font-weight: 600; font-size: 0.95rem;">— {{ review.user.fullName }}</footer>
                         </div>
                     {% else %}
                         <p class="text-muted">Aucun avis pour le moment.</p>

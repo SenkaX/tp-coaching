@@ -6,41 +6,51 @@
 <div class="container my-5">
     <div class="row">
         <div class="col-md-8 offset-md-2">
-            <div class="card shadow-sm">
-                <div class="card-header bg-primary text-white">
-                    <h2 class="mb-0"><i class="bi bi-person-circle"></i> Mon Profil</h2>
+            <div class="card shadow-sm" style="border: 2px solid rgba(255, 107, 0, 0.3);">
+                <div class="card-header" style="background: linear-gradient(135deg, #ff6b00, #ff8c1a); border: none;">
+                    <h2 class="mb-0" style="color: #ffffff; font-family: 'Bebas Neue', cursive; letter-spacing: 2px;">
+                        <i class="bi bi-person-circle"></i> MON PROFIL
+                    </h2>
                 </div>
                 <div class="card-body">
                     <div class="mb-3">
-                        <label class="fw-bold">Nom complet:</label>
-                        <p>{{ user.fullName }}</p>
+                        <label class="fw-bold" style="color: #ff6b00; font-size: 1.1rem;">Nom complet:</label>
+                        <p style="color: #ffffff; font-size: 1.1rem;">{{ user.fullName }}</p>
                     </div>
                     <div class="mb-3">
-                        <label class="fw-bold">Email:</label>
-                        <p>{{ user.email }}</p>
+                        <label class="fw-bold" style="color: #ff6b00; font-size: 1.1rem;">Email:</label>
+                        <p style="color: #ffffff; font-size: 1.1rem;">{{ user.email }}</p>
                     </div>
                     <div class="mb-3">
-                        <label class="fw-bold">Membre depuis:</label>
-                        <p>{{ user.createdAt|date('d/m/Y') }}</p>
+                        <label class="fw-bold" style="color: #ff6b00; font-size: 1.1rem;">Membre depuis:</label>
+                        <p style="color: #ffffff; font-size: 1.1rem;">{{ user.createdAt|date('d/m/Y') }}</p>
                     </div>
                     <div class="mb-3">
-                        <label class="fw-bold">Rôles:</label>
+                        <label class="fw-bold" style="color: #ff6b00; font-size: 1.1rem;">Rôles:</label>
                         <p>
                             {% for role in user.roles %}
-                                <span class="badge bg-secondary">{{ role }}</span>
+                                <span class="badge" style="background: linear-gradient(135deg, #4a9eff, #2d7dd2); font-size: 0.95rem; padding: 8px 15px;">{{ role }}</span>
                             {% endfor %}
                         </p>
                     </div>
                 </div>
             </div>
 
-            <div class="card shadow-sm mt-4">
-                <div class="card-header">
-                    <h4 class="mb-0">Mes Statistiques</h4>
+            <div class="card shadow-sm mt-4" style="border: 2px solid rgba(255, 107, 0, 0.3);">
+                <div class="card-header" style="background: linear-gradient(135deg, #2a2a2a, #1a1a1a); border-bottom: 3px solid #ff6b00;">
+                    <h4 class="mb-0" style="color: #ff6b00; font-weight: 700; text-transform: uppercase; letter-spacing: 2px;">
+                        📊 Mes Statistiques
+                    </h4>
                 </div>
                 <div class="card-body">
-                    <p><i class="bi bi-calendar-check"></i> Séances réservées: {{ user.sessions|length }}</p>
-                    <p><i class="bi bi-chat-quote"></i> Avis laissés: {{ user.reviews|length }}</p>
+                    <p style="color: #ffffff; font-size: 1.2rem; font-weight: 600; margin-bottom: 15px;">
+                        <i class="bi bi-calendar-check" style="color: #4a9eff;"></i> 
+                        Séances réservées: <span style="color: #ff6b00; font-size: 1.4rem;">{{ user.sessions|length }}</span>
+                    </p>
+                    <p style="color: #ffffff; font-size: 1.2rem; font-weight: 600; margin-bottom: 0;">
+                        <i class="bi bi-chat-quote" style="color: #4eff4e;"></i> 
+                        Avis laissés: <span style="color: #ff6b00; font-size: 1.4rem;">{{ user.reviews|length }}</span>
+                    </p>
                 </div>
             </div>
         </div>
