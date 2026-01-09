@@ -3,7 +3,9 @@
 namespace App\Controller;
 
 use App\Entity\Coach;
+use App\Entity\Review;
 use App\Form\CoachType;
+use App\Form\ReviewType;
 use App\Repository\CoachRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -63,11 +65,63 @@ class CoachController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}', name: 'coach_show', methods: ['GET'])]
-    public function show(Coach $coach): Response
+    #[Route('/edit-profile', name: 'coach_edit_profile', methods: ['GET', 'POST'])]
+    #[IsGranted('ROLE_COACH')]
+    public function editProfile(Request $request, EntityManagerInterface $entityManager): Response
     {
+        $user = $this->getUser();
+        $coach = $user->getCoach();
+
+        if (!$coach) {
+            $this->addFlash('error', 'Vous n\'avez pas de profil coach.');
+            return $this->redirectToRoute('app_home');
+        }
+
+        $form = $this->createForm(CoachType::class, $coach);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $entityManager->flush();
+
+            $this->addFlash('success', 'Votre profil a été mis à jour avec succès !');
+
+            return $this->redirectToRoute('coach_dashboard');
+        }
+
+        return $this->render('coach/edit_profile.html.twig', [
+            'coach' => $coach,
+            'form' => $form,
+        ]);
+    }
+
+    #[Route('/{id}', name: 'coach_show', methods: ['GET', 'POST'])]
+    public function show(Request $request, Coach $coach, EntityManagerInterface $entityManager): Response
+    {
+        $review = null;
+        $reviewForm = null;
+        
+        // Si l'utilisateur est connecté, créer le formulaire d'avis
+        if ($this->getUser()) {
+            $review = new Review();
+            $review->setCoach($coach);
+            $review->setUser($this->getUser());
+            
+            $reviewForm = $this->createForm(ReviewType::class, $review);
+            $reviewForm->handleRequest($request);
+            
+            if ($reviewForm->isSubmitted() && $reviewForm->isValid()) {
+                $entityManager->persist($review);
+                $entityManager->flush();
+                
+                $this->addFlash('success', 'Votre avis a été publié avec succès !');
+                
+                return $this->redirectToRoute('coach_show', ['id' => $coach->getId()]);
+            }
+        }
+        
         return $this->render('coach/show.html.twig', [
             'coach' => $coach,
+            'reviewForm' => $reviewForm?->createView(),
         ]);
     }
 
